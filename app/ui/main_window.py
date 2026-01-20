@@ -7,6 +7,10 @@ from PySide6.QtWidgets import QMainWindow
 from app.ipc.bridge import Bridge
 
 
+def resolve_ui_path(base: Path) -> Path:
+    return base / "ui" / "dist" / "index.html"
+
+
 class MainWindow(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
@@ -16,7 +20,7 @@ class MainWindow(QMainWindow):
         channel = QWebChannel(self.view.page())
         channel.registerObject("nexuscli", Bridge())
         self.view.page().setWebChannel(channel)
-        ui_path = Path("ui/dist/index.html")
+        ui_path = resolve_ui_path(Path("."))
         if ui_path.exists():
             self.view.setUrl(ui_path.resolve().as_uri())
         else:
